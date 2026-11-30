@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "Grupo 5 - Sistemas Distribuidos",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-nano",
+      "id": "nano",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -90,
+      "left": 110,
+      "attrs": { "color": "limegreen", "label": "TX / FIND_ME (D6)" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -35,
+      "left": 100,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -110,
+      "left": 10,
+      "attrs": { "volume": "0.2", "label": "BUZZER (D5)" }
+    }
+  ],
+  "connections": [
+    [ "nano:6", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "led1:A", "green", [ "v0" ] ],
+    [ "nano:GND.1", "led1:C", "black", [ "v0" ] ],
+    [ "nano:5", "bz1:2", "orange", [ "v0" ] ],
+    [ "nano:GND.1", "bz1:1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

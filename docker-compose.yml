@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: huella-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${DB_NAME:-huella}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-huella}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    profiles: ["full"]
+    container_name: huella-backend
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    env_file:
+      - .env
+    environment:
+      PORT: 3001
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_SYNCHRONIZE: ${DB_SYNCHRONIZE:-true}
+    ports:
+      - "${PORT:-3001}:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    profiles: ["full"]
+    container_name: huella-frontend
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+      args:
+        NEXT_PUBLIC_OVENBIRD_URL: ${OVENBIRD_URL:-https://iotplatform.ovenbirdconsulting.com.ar}
+        NEXT_PUBLIC_PAIRING_CODES_PATH: /pairing-codes
+        NEXT_PUBLIC_MOCK_MODE: "false"
+    environment:
+      API_URL: http://backend:3001/api/v1
+      NEXT_PUBLIC_OVENBIRD_URL: ${OVENBIRD_URL:-https://iotplatform.ovenbirdconsulting.com.ar}
+      NEXT_PUBLIC_PAIRING_CODES_PATH: /pairing-codes
+      NEXT_PUBLIC_MOCK_MODE: "false"
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

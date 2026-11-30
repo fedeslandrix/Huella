@@ -1,0 +1,25 @@
+{
+  "name": "huella",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:back": "npm run dev --workspace=backend",
+    "dev:front": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspaces",
+    "start:back": "npm run start:prod --workspace=backend",
+    "start:front": "npm run start --workspace=frontend",
+    "test:interop": "node apps/frontend/scripts/test-backend-interop.mjs"
+  },
+  "overrides": {
+    "@ovenbird/node": {
+      "@nestjs/common": "^12.0.0"
+    },
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5"
+  }
+
+}

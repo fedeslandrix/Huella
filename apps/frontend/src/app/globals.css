@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ob-text: #2a1b12;
+  --ob-muted: #7a6354;
+  --ob-surface: #ffffff;
+  --ob-border: #e8ddd0;
+  --ob-accent: #6f4e37;
+  --ob-ok: #2e7d4f;
+  --ob-warn: #b86e00;
+  --ob-bad: #b83b28;
+}
+
+html,
+body {
+  background-color: #faf6f0;
+  color: #2a1b12;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Armonizar controles y pins de Ovenbird + Leaflet con la paleta cálida */
+.ob-map {
+  border-color: #e8ddd0 !important;
+  border-radius: 1rem !important;
+  background-color: #f3ece2 !important;
+}
+
+.ob-pin {
+  background: #6f4e37 !important;
+  border: 2.5px solid #ffffff !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 0 0 2px rgba(111, 78, 55, 0.25), 0 4px 12px rgba(42, 27, 18, 0.35) !important;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  z-index: 0;
+}
+
+/* Scrollbar sutil en tonos arena */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3ece2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d2baa3;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ae8665;
+}

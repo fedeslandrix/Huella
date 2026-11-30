@@ -1,0 +1,31 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.next/
+out/
+*.tsbuildinfo
+.pio/
+__pycache__/
+*.pyc
+
+# Local env files & secrets (nunca subir al repositorio)
+.env
+.env.local
+.env.*.local
+.bridge.env
+requests.http
+
+# Tests & coverage
+playwright-report/
+test-results/
+coverage/
+
+# Local docs & reference notes (solo en disco local)
+/docs/
+ovenbird_iot_architecture_spec.md
+apps/frontend/README.md
+
+# Misc
+.DS_Store
+*.log
+npm-debug.log*

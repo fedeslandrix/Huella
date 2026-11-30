@@ -1,0 +1,34 @@
+# Dependencies & build artifacts
+node_modules
+**/node_modules
+.next
+**/.next
+dist
+**/dist
+out
+**/out
+*.tsbuildinfo
+
+# Git & local secrets
+.git
+.gitignore
+.env
+**/.env
+.env.local
+**/.env.local
+.env.*.local
+**/.env.*.local
+.bridge.env
+**/.bridge.env
+requests.http
+
+# Docs, scripts & test artifacts
+docs
+scripts
+emulador recorrido
+apuntes.txt
+ovenbird_iot_architecture_spec.md
+playwright-report
+test-results
+coverage
+*.log

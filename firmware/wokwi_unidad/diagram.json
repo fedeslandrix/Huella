@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "author": "Grupo 5 - Sistemas Distribuidos (Unidad ESP32)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_online",
+      "top": -60,
+      "left": 140,
+      "attrs": {
+        "color": "deepskyblue",
+        "label": "COLLAR_ONLINE (GPIO 2)"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 0,
+      "left": 135,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz_unit",
+      "top": -80,
+      "left": -110,
+      "attrs": {
+        "volume": "0.2",
+        "label": "BUZZER (GPIO 25)"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:2",
+      "r1:1",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "r1:2",
+      "led_online:A",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "esp:GND.2",
+      "led_online:C",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "esp:25",
+      "bz_unit:2",
+      "orange",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "esp:GND.1",
+      "bz_unit:1",
+      "black",
+      [
+        "v0"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
