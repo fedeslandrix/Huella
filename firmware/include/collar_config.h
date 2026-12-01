@@ -1,6 +1,6 @@
 #pragma once
 // Configuracion centralizada del Collar (Grupo 5: history-routes).
-// Todos los pines y flags se pueden cambiar aca el dia de la presentacion
+// Todos los pines y flags se pueden cambiar aca 
 // o sobreescribir con -D en platformio.ini sin tocar el codigo fuente.
 
 #ifndef COLLAR_DEV_ID
@@ -15,6 +15,30 @@
 // Transporte de radio: 0 = RadioSim (Serial 115200 8N1 para Wokwi), 1 = RadioLoRa (SX1278 real)
 #ifndef USE_RADIO_LORA
 #define USE_RADIO_LORA 0
+#endif
+
+// Fuente de GPS:
+// 0 = Ruta NMEA simulada (nmea_route -> TinyGPS++)
+// 1 = Modulo GPS fisico (ej. NEO-6M por UART a GPS_BAUD)
+#ifndef USE_REAL_GPS
+#define USE_REAL_GPS 0
+#endif
+#ifndef GPS_BAUD
+#define GPS_BAUD 9600UL
+#endif
+
+// 0 = SoftwareSerial en PIN_GPS_RX / PIN_GPS_TX (pines D3/D4)
+// 1 = UART hardware Serial (D0/D1, solo valido con USE_RADIO_LORA=1)
+#ifndef GPS_USE_HW_SERIAL
+#define GPS_USE_HW_SERIAL 0
+#endif
+
+#ifndef PIN_GPS_RX
+#define PIN_GPS_RX 3   // Conectar al TX del modulo GPS (NEO-6M)
+#endif
+
+#ifndef PIN_GPS_TX
+#define PIN_GPS_TX 4   // Conectar al RX del modulo GPS (NEO-6M)
 #endif
 
 // Modo de recepcion del collar (§3.2 y §4.1):
@@ -44,7 +68,7 @@
 #define PIN_BATTERY_ADC A0
 #endif
 
-// --- Pines del Arduino Nano (ajustar en un solo lugar el dia de la demo en placa) ---
+// --- Pines del Arduino Nano ---
 #ifndef PIN_BUZZER
 #define PIN_BUZZER 5
 #endif
